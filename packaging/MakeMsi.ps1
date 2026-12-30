@@ -6,8 +6,8 @@ $out = (Resolve-Path -LiteralPath $OutputDirectory).Path
 $exe = Get-Item -LiteralPath (Join-Path $out 'FuguangDock.exe')
 $version = [version]$exe.VersionInfo.FileVersion
 $v = $version.ToString(3)
-if ($v -ne '2.3.0') { throw 'Update ProductCode and the version check for a new release.' }
-$product = '{D32C7BCA-A334-4511-94C0-2FDDF319E0FF}'
+if ($v -ne '2.4.0') { throw 'Update ProductCode and the version check for a new release.' }
+$product = '{771CC352-596F-43A1-9ABC-E045AA3780EF}'
 $upgrade = '{E4EDEB59-C50D-4F55-9BED-790DB1772330}'
 $msiName = "FuguangDock-$v-x64.msi"
 $stage = [IO.Directory]::CreateDirectory((Join-Path $out ('msi-' + [guid]::NewGuid().ToString('N')))).FullName

@@ -61,6 +61,7 @@ partial class Cape {
         }
     }
     void Proof(bool portable){
+        TestUpdates();
         if(dock.Count<2||dock.Any(x=>x.image==null||x.path==null&&x.launch==null))
             throw new Exception("Missing entry or icon");
         if(Math.Abs(area.Bottom-Height-Top)>1)throw new Exception("Invalid placement");

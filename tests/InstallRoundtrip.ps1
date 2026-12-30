@@ -2,9 +2,9 @@
 [CmdletBinding()]
 param([string]$OutputDirectory=(Join-Path $PSScriptRoot '..\dist'), [string]$LogDirectory=$env:TEMP)
 $ErrorActionPreference='Stop'
-$msi=(Resolve-Path -LiteralPath (Join-Path $OutputDirectory 'FuguangDock-2.3.0-x64.msi')).Path
+$msi=(Resolve-Path -LiteralPath (Join-Path $OutputDirectory 'FuguangDock-2.4.0-x64.msi')).Path
 $expected=(Get-FileHash -LiteralPath (Join-Path $OutputDirectory 'FuguangDock.exe')).Hash
-$product='{D32C7BCA-A334-4511-94C0-2FDDF319E0FF}'
+$product='{771CC352-596F-43A1-9ABC-E045AA3780EF}'
 $upgrade='{E4EDEB59-C50D-4F55-9BED-790DB1772330}'
 $target=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\FuguangDock'
 $app=Join-Path $target 'FuguangDock.exe'

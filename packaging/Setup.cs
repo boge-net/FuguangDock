@@ -11,17 +11,17 @@ using System.Windows.Media.Imaging;
 
 [assembly: AssemblyTitle("浮光坞安装程序")]
 [assembly: AssemblyProduct("FuguangDock")]
-[assembly: AssemblyVersion("2.3.0.0")]
+[assembly: AssemblyVersion("2.4.0.0")]
 
 static class Setup {
-    const string Product="{D32C7BCA-A334-4511-94C0-2FDDF319E0FF}";
-    const string Previous="{0F10054C-7BC2-456D-B76A-757A09F50F64}";
+    const string Product="{771CC352-596F-43A1-9ABC-E045AA3780EF}";
+    const string Previous="{D32C7BCA-A334-4511-94C0-2FDDF319E0FF}";
     static readonly string Target=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","FuguangDock","FuguangDock.exe");
     static readonly string Shortcut=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs),"FuguangDock.lnk");
     [DllImport("msi.dll",CharSet=CharSet.Unicode)] static extern int MsiQueryProductState(string code);
     static bool Installed(){return MsiQueryProductState(Product)==5&&File.Exists(Target);}
     static bool CanUpgrade(){
-        if(MsiQueryProductState(Previous)!=5||!File.Exists(Target))return false;
+        if((MsiQueryProductState(Previous)!=5&&MsiQueryProductState("{0F10054C-7BC2-456D-B76A-757A09F50F64}")!=5)||!File.Exists(Target))return false;
         string location=Microsoft.Win32.Registry.GetValue(@"HKEY_CURRENT_USER\Software\FuguangDock","InstallDir",null) as string;
         if(string.IsNullOrEmpty(location)||!String.Equals(location.TrimEnd('\\'),Path.GetDirectoryName(Target),StringComparison.OrdinalIgnoreCase))return false;
         if(!File.Exists(Shortcut))return true;
@@ -64,7 +64,7 @@ static class Setup {
         };
         if(Installed())ready();
         else if(CanUpgrade()){
-            heading.Text="更新到浮光坞 2.3.0";
+            heading.Text="更新到浮光坞 2.4.0";
             details.Text="请先从程序坞右键菜单退出旧版，再点击安装。已固定的应用、壁纸和偏好将保留。";
         }
         cancel.Click+=delegate{if(!busy)w.Close();};

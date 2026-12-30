@@ -41,7 +41,7 @@
         <TextBlock Text="Windows 桌面程序坞" Foreground="#ECF6FF" FontSize="15"/>
       </StackPanel>
       <Border HorizontalAlignment="Right" VerticalAlignment="Top" CornerRadius="12" Background="#95091D39" Margin="14" Padding="12,4">
-        <TextBlock Text="2.3.0   /   x64" Foreground="White" FontFamily="Segoe UI" FontSize="12"/>
+        <TextBlock Text="2.4.0   /   x64" Foreground="White" FontFamily="Segoe UI" FontSize="12"/>
       </Border>
     </Grid>
     <StackPanel Margin="30,23,30,22">

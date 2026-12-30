@@ -8,24 +8,24 @@ Windows 桌面程序坞，支持拖放固定、运行中的应用、五种悬停
 
 <img src="docs/Running.png" width="820" alt="极光流彩主题下的运行光条和右侧临时应用区" />
 
-**Windows x64**　·　**2.3.0**　·　**C# / WPF**　·　**MIT**
+**Windows x64**　·　**2.4.0**　·　**C# / WPF**　·　**MIT**
 
 </div>
 
 ## 下载和启动
 
-下载适用于 Windows x64 的 v2.3.0。也可访问 [最新发布](https://github.com/boge-net/FuguangDock/releases/latest) 或 [v2.3.0 发布页](https://github.com/boge-net/FuguangDock/releases/tag/v2.3.0)。
+下载适用于 Windows x64 的 v2.4.0。也可访问 [最新发布](https://github.com/boge-net/FuguangDock/releases/latest) 或 [v2.4.0 发布页](https://github.com/boge-net/FuguangDock/releases/tag/v2.4.0)。
 
 | 下载 | 用途 |
 | --- | --- |
-| [安装向导（Setup EXE）](https://github.com/boge-net/FuguangDock/releases/download/v2.3.0/FuguangDock-Setup-2.3.0-x64.exe) | 首次使用时，双击并选择「安装浮光坞」。 |
-| [免安装程序（EXE）](https://github.com/boge-net/FuguangDock/releases/download/v2.3.0/FuguangDock.exe) | 放在固定目录中，双击运行。 |
-| [Windows Installer（MSI）](https://github.com/boge-net/FuguangDock/releases/download/v2.3.0/FuguangDock-2.3.0-x64.msi) | 安装后从开始菜单打开 FuguangDock。 |
-| [SHA-256 校验文件](https://github.com/boge-net/FuguangDock/releases/download/v2.3.0/SHA256SUMS.txt) | 用于核对下载文件的哈希值。 |
+| [安装向导（Setup EXE）](https://github.com/boge-net/FuguangDock/releases/download/v2.4.0/FuguangDock-Setup-2.4.0-x64.exe) | 首次使用时，双击并选择「安装浮光坞」。 |
+| [免安装程序（EXE）](https://github.com/boge-net/FuguangDock/releases/download/v2.4.0/FuguangDock.exe) | 放在固定目录中，双击运行。 |
+| [Windows Installer（MSI）](https://github.com/boge-net/FuguangDock/releases/download/v2.4.0/FuguangDock-2.4.0-x64.msi) | 安装后从开始菜单打开 FuguangDock。 |
+| [SHA-256 校验文件](https://github.com/boge-net/FuguangDock/releases/download/v2.4.0/SHA256SUMS.txt) | 用于核对下载文件的哈希值。 |
 
 目标环境为 Windows 10 22H2 或 Windows 11 的 64 位系统，需要 .NET Framework 4.8 和 Windows 资源管理器。当前版本在 Windows 11 x64 上测试。安装目录为 `%LOCALAPPDATA%\Programs\FuguangDock`。
 
-安装包尚未进行代码签名。可用 PowerShell 中的 `Get-FileHash .\FuguangDock-Setup-2.3.0-x64.exe -Algorithm SHA256` 与同次发布的 `SHA256SUMS.txt` 核对。请先确认来源再运行。
+安装包尚未进行代码签名。可用 PowerShell 中的 `Get-FileHash .\FuguangDock-Setup-2.4.0-x64.exe -Algorithm SHA256` 与同次发布的 `SHA256SUMS.txt` 核对。请先确认来源再运行。
 
 <details>
 <summary>查看中文安装界面</summary>
@@ -33,6 +33,16 @@ Windows 桌面程序坞，支持拖放固定、运行中的应用、五种悬停
 ![安装界面](docs/Setup.png)
 
 </details>
+
+## 检查更新
+
+从 **2.4.0** 起，右键程序坞选择 **检查更新**。有新正式版时，点击 **立即更新** 即可下载并校验文件。下载期间可以取消。完成后浮光坞会自动重启，保留固定应用及顺序、主题、壁纸、透明度和登录启动设置。
+
+![浮光坞检查更新](docs/Updates.png)
+
+- **安装版** 通过 Windows Installer 升级，继续使用原有的开始菜单入口。
+- **免安装版** 在原位置替换程序，保留当前文件名。目录需要可写权限。若替换后新版在确认启动前退出，更新助手会尝试恢复原版本。
+- **从 2.3.0 或更早版本升级** 请先退出旧版。安装版运行新版安装向导，免安装版用新文件替换原文件并保持文件名不变。完成这一次手动升级后，就可以从右键菜单更新。
 
 ## 让壁纸和程序坞配成一套
 
@@ -74,7 +84,7 @@ Windows 桌面程序坞，支持拖放固定、运行中的应用、五种悬停
 .\package.ps1
 ```
 
-第一条命令只编译主程序。第二条会重新构建，检查五种动效、五份壁纸、图标悬停和菜单，打包 MSI 与安装向导，并写入 `dist\SHA256SUMS.txt`。预览与测试报告位于 `dist\checks`。
+第一条命令编译主程序及内嵌的更新助手。第二条会重新构建，检查版本比较、更新文件选择、SHA-256 校验、五种动效、五份壁纸、图标悬停和菜单，打包 MSI 与安装向导，并写入 `dist\SHA256SUMS.txt`。预览与测试报告位于 `dist\checks`。
 
 仅在空闲测试环境中运行 `.\tests\InstallRoundtrip.ps1`。它会实际安装本次构建，核对文件哈希、注册信息、开始菜单快捷方式，再卸载该测试副本。若发现已有安装或同名文件，测试会停止。
 
@@ -82,4 +92,4 @@ Windows 桌面程序坞，支持拖放固定、运行中的应用、五种悬停
 - [壁纸原图与生成提示词](docs/Wallpapers.md)
 - [MIT 许可证](LICENSE)
 
-应用本身不含更新下载、使用统计或账号服务。固定项和设置保存在本机。示例中的 Windows 图标只用于展示，相关商标与图标权利归各自权利人。
+只有手动检查更新和下载新版时，更新模块才会连接 GitHub。它使用此仓库的公开 Releases 接口，无需账号，不上传固定列表或设置。程序不收集使用统计。示例中的 Windows 图标只用于展示，相关商标与图标权利归各自权利人。

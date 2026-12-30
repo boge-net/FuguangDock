@@ -11,20 +11,28 @@
 | `src/Icons.cs`、`src/DesktopLayer.cs` | 桌面图标显示状态和窗口层级 |
 | `src/TaskbarGlass.cs`、`src/TransparencyMenu.cs` | 任务栏透明度、鼠标移入和原状态恢复 |
 | `assets` | 主程序图标和五张 PNG 壁纸 |
+| `src/GitHubUpdate.cs`、`src/UpdateWindow.*`、`src/UpdateFiles.cs`、`packaging/Apply.cs` | 手动检查正式版、更新界面、文件校验和退出后的安装与重启 |
 | `packaging` | 生成按用户安装的 MSI，构建带有嵌入式 MSI 的 WPF 向导 |
 | `tests` | 渲染检查与安装卸载测试 |
 | `.github/workflows/release.yml` | Windows 构建、测试和按标签发布 |
 
 仓库不保存用户的应用路径、快捷方式或系统主题配置。请勿提交本地的 `CapeDusk` 目录。公开示例通过 `/self-test` 生成，只使用 Windows 内置项目。`/proof` 使用当前账户的固定项，会生成包含本机应用信息的诊断图和报告，请仅在单独的本机临时目录运行。
 
-## 发布 2.3.0
+## 发布 2.4.0
 
 1. 在准备公开的 GitHub 账号下新建空仓库。检查许可证和待提交文件。仓库根目录应包含 `src`、`packaging` 和 `.github` 等目录。
 2. 推送主分支。可先从 Actions 页手动运行 **Build and release Windows packages**，手动运行仅产生构建文件。
-3. 确认主分支内容后，推送标记为 `v2.3.0` 的标签。工作流会在 Windows 上重新编译、测试安装与卸载，随后通过 GitHub Releases 发布安装向导、MSI、免安装程序和 SHA-256 校验文件。
+3. 确认主分支内容后，推送标记为 `v2.4.0` 的标签。工作流会在 Windows 上重新编译、测试安装与卸载，随后通过 GitHub Releases 发布安装向导、MSI、免安装程序和 SHA-256 校验文件。
 4. 在 Releases 页面核对四份附件和版本号。源码归档由 GitHub 生成。若已在网页手工创建同版本 Release，请直接为它上传本地四件套，避免创建重名发布。
 
 本地打包与云端打包会使用各自的程序集构建标识和 MSI 包标识。请始终提供同一次构建的校验文件。
+
+## 一键更新的发布要求
+
+- 发布到 `boge-net/FuguangDock`。标签采用 `v主版本.次版本.修订号` 格式，设为最新正式版。草稿、预发布、相同版本和低版本不会触发升级。
+- 保留 `FuguangDock.exe` 和 `FuguangDock-版本号-x64.msi` 的命名。两者必须来自同一次构建，MSI 内的程序与免安装程序应逐字节一致。更新器会验证 GitHub Releases 元数据中的文件名、HTTPS 地址、大小及 SHA-256 摘要。该校验依赖仓库及 GitHub 发布记录的可信性，安装包目前没有独立的代码签名。
+- 保持主程序与 `packaging/Apply.cs` 的程序集版本一致，保留安装位置、UpgradeCode、配置目录、单实例互斥量和启动确认协议。更新助手嵌入主程序，无需单独发布。
+- 开发者自行分发其他仓库的分支时，请同步替换更新源与下载地址验证规则，避免用户收到上游项目的二进制包。
 
 ## 发布下一版本
 

@@ -19,7 +19,7 @@ using Forms=System.Windows.Forms;
 [assembly: AssemblyTitle("浮光坞")]
 [assembly: AssemblyProduct("浮光坞")]
 [assembly: AssemblyDescription("浮光坞 · Windows 桌面程序坞")]
-[assembly: AssemblyVersion("2.3.0.0")]
+[assembly: AssemblyVersion("2.4.0.0")]
 
 partial class Cape : Window {
     class Entry {
@@ -58,6 +58,7 @@ partial class Cape : Window {
         try{
             test=args.Contains("/proof")||args.Contains("/self-test");
             systemSamples=args.Contains("/self-test");
+            if(args.Length==2&&args[0]=="/updated")updateId=args[1];
             if(args.Contains("/toggle")){Icons.Hidden(!Icons.Hidden());return 0;}
             bool first;
             using(var mutex=new Mutex(true,@"Local\FuguangDock.Desktop"+(test?"-check":""),out first)){
@@ -151,6 +152,7 @@ partial class Cape : Window {
             Split();
         }
         ScenesMenu();
+        Option("检查更新",CheckForUpdates);
         Split();
         Option("显示未固定的运行中应用",ChangeTemporary,showTemporary);
         ProgramsMenu();
@@ -191,7 +193,7 @@ partial class Cape : Window {
         };
         var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(100)};
         timer.Tick+=(s,e)=>Tick();
-        Loaded+=delegate{Fit();ShowShelfIcons();Tick();timer.Start();StartTransparency();BeginRunning();};
+        Loaded+=delegate{Fit();ShowShelfIcons();Tick();timer.Start();StartTransparency();BeginRunning();SignalStartup();};
         Closed+=delegate{timer.Stop();EndRunning();StopTransparency();RestoreIcons();};
     }
     IntPtr WindowProc(IntPtr w,int msg,IntPtr wp,IntPtr lp,ref bool handled){

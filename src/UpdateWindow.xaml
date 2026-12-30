@@ -1,0 +1,61 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="浮光坞  ·  检查更新" WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Width="480" SizeToContent="Height" FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="14"
+        Foreground="#15263D" Background="#F8FAFF" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#23416B"/>
+      <Setter Property="Background" Value="#E7EDF7"/>
+      <Setter Property="Height" Value="38"/>
+      <Setter Property="Padding" Value="18,0"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Face" CornerRadius="8" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Face" Property="Opacity" Value=".83"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Face" Property="Opacity" Value=".68"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Face" Property="Opacity" Value=".5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <StackPanel Background="#F8FAFF">
+    <Grid Height="128" ClipToBounds="True">
+      <Image x:Name="Image" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+      <Border>
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0,0" EndPoint=".96,.15">
+            <GradientStop Offset="0" Color="#EA051331"/>
+            <GradientStop Offset="1" Color="#000B172C"/>
+          </LinearGradientBrush>
+        </Border.Background>
+      </Border>
+      <StackPanel VerticalAlignment="Center" Margin="25,0">
+        <TextBlock Text="F U G U A N G   /   D O C K" FontFamily="Segoe UI" FontSize="11" Foreground="#93F7F3" FontWeight="SemiBold"/>
+        <TextBlock Text="浮光坞" FontSize="29" FontWeight="Bold" Foreground="White" Margin="-1,3,0,4"/>
+        <TextBlock x:Name="Version" Foreground="#E2F1FD" FontSize="13"/>
+      </StackPanel>
+    </Grid>
+    <StackPanel Margin="25,21,25,21">
+      <TextBlock x:Name="Headline" FontWeight="SemiBold" FontSize="20" TextWrapping="Wrap"/>
+      <TextBlock x:Name="Info" Foreground="#435C7C" TextWrapping="Wrap" Margin="0,8,0,0" LineHeight="23" MinHeight="48"/>
+      <Grid Height="18" Margin="0,6,0,12">
+        <ProgressBar x:Name="Progress" Background="#E3EAF5" BorderThickness="0" Foreground="#256BE3" Height="5" VerticalAlignment="Center"/>
+      </Grid>
+      <Grid>
+        <Button x:Name="Notes" Content="GitHub 发布页 ↗" Background="Transparent" Padding="0" Foreground="#245FBE" HorizontalAlignment="Left" FontSize="13"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button x:Name="Cancel" Content="取消" IsCancel="True"/>
+          <Button x:Name="Main" Content="立即更新" Foreground="White" FontWeight="SemiBold" Background="#215CCC" Margin="10,0,0,0"/>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </StackPanel>
+</Window>
