@@ -1,0 +1,79 @@
+<div align="center">
+
+# 浮光坞 · FuguangDock
+
+Windows 桌面程序坞，支持拖放固定应用、五种悬停动效和五张内置壁纸。
+
+<img src="docs/Polar-dock.png" width="760" alt="极光流彩效果下的程序坞，指针悬停在 Windows 设置上" />
+
+**Windows x64**　·　**2.2.0**　·　**C# / WPF**　·　**MIT**
+
+</div>
+
+## 下载和启动
+
+打开本仓库的 **Releases**，选择最新版本，在 **Assets** 中下载以下任意一种文件。
+
+| 文件 | 用法 |
+| --- | --- |
+| **FuguangDock-Setup-2.2.0-x64.exe** | 推荐给首次使用者。双击打开中文安装向导，选择「安装浮光坞」。 |
+| FuguangDock.exe | 免安装版。放在固定目录中，双击运行。 |
+| FuguangDock-2.2.0-x64.msi | Windows Installer 安装包。安装完成后，从开始菜单打开 FuguangDock。 |
+
+目标环境为 Windows 10 22H2 或 Windows 11 的 64 位系统，需要 .NET Framework 4.8 和 Windows 资源管理器。当前版本在 Windows 11 x64 上测试。安装目录为 `%LOCALAPPDATA%\Programs\FuguangDock`。
+
+安装包尚未进行代码签名。可用 PowerShell 中的 `Get-FileHash .\FuguangDock-Setup-2.2.0-x64.exe -Algorithm SHA256` 与同次发布的 `SHA256SUMS.txt` 核对。请先确认来源再运行。
+
+<details>
+<summary>查看中文安装界面</summary>
+
+![安装界面](docs/Setup.png)
+
+</details>
+
+## 让壁纸和程序坞配成一套
+
+按 **Win + D** 回到桌面，右键单击主屏幕底部的程序坞，打开 **切换壁纸**。菜单中带有缩略图。默认会搭配同一行的动效。想保留自己的壁纸，可以直接选择 **程序坞效果**。两者也可以自由组合，只需取消「切换壁纸时搭配对应效果」。
+
+| 壁纸 | 效果与动作 |
+| --- | --- |
+| <img src="assets/Polar.png" width="260" alt="极光夜航"/> | **极光夜航 · 极光流彩**<br>青紫色光晕跟随指针移动。<br><img src="docs/Polar-dock.png" width="430" alt="极光流彩"/> |
+| <img src="assets/Dusk.png" width="260" alt="海岬薄暮"/> | **海岬薄暮 · 海盐玻璃**<br>浅色半透明底板，相邻图标依次起伏。<br><img src="docs/Dusk-dock.png" width="430" alt="海盐玻璃"/> |
+| <img src="assets/CloudSea.png" width="260" alt="云海初晴"/> | **云海初晴 · 云朵弹跳**<br>暖色圆角底板，悬停图标轻弹后回落。<br><img src="docs/CloudSea-dock.png" width="430" alt="云朵弹跳"/> |
+| <img src="assets/Jade.png" width="260" alt="竹影听雨"/> | **竹影听雨 · 竹影清风**<br>墨绿细边，图标轻抬，底部短线平滑移动。<br><img src="docs/Jade-dock.png" width="430" alt="竹影清风"/> |
+| <img src="assets/Orbit.png" width="260" alt="星环漫游"/> | **星环漫游 · 星环引力**<br>每枚图标都有独立底座，悬停时相邻图标倾斜展开。<br><img src="docs/Orbit-dock.png" width="430" alt="星环引力"/> |
+
+## 日常使用
+
+- **添加应用**　拖入一个本机 `.lnk` 快捷方式或 `.exe` 文件，或右键打开「选择固定的软件 → 从电脑添加应用…」。最多支持 20 个自选软件。应用和图标来自使用者自己的 Windows 电脑。
+- **排列与移除**　右键自选应用，可向左移、向右移或从程序坞移除。移除后原文件仍在。
+- **调节动效**　可单独关闭「悬停放大」或「光效与高亮」。通过「图标大小」选择小、中、大。
+- **任务栏透明**　右键选择「开启任务栏透明」。提供 20%、35% 和 55% 三档。整条任务栏连同图标、时钟一起变淡，指针移入时恢复清晰。关闭开关或正常退出会还原。若与其他任务栏美化软件冲突，请只启用一处透明效果。
+- **退出和重启**　右键选择「退出浮光坞」。安装版从开始菜单搜索 **FuguangDock**，免安装版再次打开原文件。可在菜单中选择「登录时启动浮光坞」。
+
+首次运行保留现有壁纸、桌面图标、任务栏位置和透明度。浮光坞显示在主屏幕工作区底部。显示桌面时自动回到前面，回到应用后让出窗口区域。系统任务栏的位置由 Windows 控制。
+
+## 恢复和卸载
+
+1. 需要恢复壁纸时，打开「切换壁纸 → 还原上次使用的外部壁纸」。该选项只在曾记录到原图片路径时出现。原图要仍然存在。Windows 聚焦、幻灯片、分屏壁纸可在 Windows 背景设置中恢复。
+2. 若选过登录启动，先取消「登录时启动浮光坞」。正常退出会还原程序代为隐藏的桌面图标及临时透明效果。异常结束后若图标仍隐藏，可右键 Windows 桌面，在「查看」中勾选「显示桌面图标」。
+3. 安装版可从「设置 → 应用 → 已安装的应用」卸载 FuguangDock。免安装版退出后移除原程序文件即可。偏好和壁纸缓存在 `%LOCALAPPDATA%\CapeDusk`，以兼容旧版本。卸载时保留这些文件，避免移除仍被 Windows 使用的壁纸。
+
+## 构建与测试
+
+在 64 位 Windows PowerShell 5.1 中进入仓库根目录。使用系统自带的 .NET Framework 编译器、WPF、MakeCab 和 Windows Installer，构建过程无需下载依赖。
+
+```powershell
+.\build.cmd
+.\package.ps1
+```
+
+第一条命令只编译主程序。第二条会重新构建，检查五种动效、五份壁纸、图标悬停和菜单，打包 MSI 与安装向导，并写入 `dist\SHA256SUMS.txt`。预览与测试报告位于 `dist\checks`。
+
+仅在空闲测试环境中运行 `.\tests\InstallRoundtrip.ps1`。它会实际安装本次构建，核对文件哈希、注册信息、开始菜单快捷方式，再卸载该测试副本。若发现已有安装或同名文件，测试会停止。
+
+- [项目结构与发布流程](docs/Development.md)
+- [壁纸原图与生成提示词](docs/Wallpapers.md)
+- [MIT 许可证](LICENSE)
+
+应用本身不含更新下载、使用统计或账号服务。固定项和设置保存在本机。示例中的 Windows 图标只用于展示，相关商标与图标权利归各自权利人。
