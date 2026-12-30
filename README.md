@@ -1,31 +1,31 @@
 <div align="center">
 
-  [简体中文](README.md) | [English](README.en.md)
-  
+[简体中文](README.md) | [English](README.en.md)
+
 # 浮光坞 · FuguangDock
 
-Windows 桌面程序坞，支持拖放固定应用、五种悬停动效和五张内置壁纸。
+Windows 桌面程序坞，支持拖放固定、运行中的应用、五种悬停动效和五张内置壁纸。
 
-<img src="docs/Polar-dock.png" width="760" alt="极光流彩效果下的程序坞，指针悬停在 Windows 设置上" />
+<img src="docs/Running.png" width="820" alt="极光流彩主题下的运行光条和右侧临时应用区" />
 
-**Windows x64**　·　**2.2.0**　·　**C# / WPF**　·　**MIT**
+**Windows x64**　·　**2.3.0**　·　**C# / WPF**　·　**MIT**
 
 </div>
 
 ## 下载和启动
 
-下载适用于 Windows x64 的 v2.2.0。也可访问 [最新发布](https://github.com/boge-net/FuguangDock/releases/latest) 或 [v2.2.0 发布页](https://github.com/boge-net/FuguangDock/releases/tag/v2.2.0)。
+下载适用于 Windows x64 的 v2.3.0。也可访问 [最新发布](https://github.com/boge-net/FuguangDock/releases/latest) 或 [v2.3.0 发布页](https://github.com/boge-net/FuguangDock/releases/tag/v2.3.0)。
 
 | 下载 | 用途 |
 | --- | --- |
-| [安装向导（Setup EXE）](https://github.com/boge-net/FuguangDock/releases/download/v2.2.0/FuguangDock-Setup-2.2.0-x64.exe) | 推荐首次使用；双击并选择「安装浮光坞」。 |
-| [免安装程序（EXE）](https://github.com/boge-net/FuguangDock/releases/download/v2.2.0/FuguangDock.exe) | 放在固定目录中，双击运行。 |
-| [Windows Installer（MSI）](https://github.com/boge-net/FuguangDock/releases/download/v2.2.0/FuguangDock-2.2.0-x64.msi) | 安装后从开始菜单打开 FuguangDock。 |
-| [SHA-256 校验文件](https://github.com/boge-net/FuguangDock/releases/download/v2.2.0/SHA256SUMS.txt) | 用于核对下载文件的哈希值。 |
+| [安装向导（Setup EXE）](https://github.com/boge-net/FuguangDock/releases/download/v2.3.0/FuguangDock-Setup-2.3.0-x64.exe) | 首次使用时，双击并选择「安装浮光坞」。 |
+| [免安装程序（EXE）](https://github.com/boge-net/FuguangDock/releases/download/v2.3.0/FuguangDock.exe) | 放在固定目录中，双击运行。 |
+| [Windows Installer（MSI）](https://github.com/boge-net/FuguangDock/releases/download/v2.3.0/FuguangDock-2.3.0-x64.msi) | 安装后从开始菜单打开 FuguangDock。 |
+| [SHA-256 校验文件](https://github.com/boge-net/FuguangDock/releases/download/v2.3.0/SHA256SUMS.txt) | 用于核对下载文件的哈希值。 |
 
 目标环境为 Windows 10 22H2 或 Windows 11 的 64 位系统，需要 .NET Framework 4.8 和 Windows 资源管理器。当前版本在 Windows 11 x64 上测试。安装目录为 `%LOCALAPPDATA%\Programs\FuguangDock`。
 
-安装包尚未进行代码签名。可用 PowerShell 中的 `Get-FileHash .\FuguangDock-Setup-2.2.0-x64.exe -Algorithm SHA256` 与同次发布的 `SHA256SUMS.txt` 核对。请先确认来源再运行。
+安装包尚未进行代码签名。可用 PowerShell 中的 `Get-FileHash .\FuguangDock-Setup-2.3.0-x64.exe -Algorithm SHA256` 与同次发布的 `SHA256SUMS.txt` 核对。请先确认来源再运行。
 
 <details>
 <summary>查看中文安装界面</summary>
@@ -48,6 +48,9 @@ Windows 桌面程序坞，支持拖放固定应用、五种悬停动效和五张
 
 ## 日常使用
 
+- **正在运行**　程序坞下方的光条表示应用仍有窗口。当前窗口对应的光条最亮、最长，后台应用稍短，所有窗口最小化后光条会收窄变暗。配色跟随程序坞主题。
+- **临时应用区**　两条分隔线之间显示已打开但未固定的应用。同一软件的多个窗口合并到一个图标。点击图标切回窗口，右键可以选择具体窗口。有可用的本机快捷方式或独立程序时，还能直接固定。关闭最后一个窗口后，临时项会自动移除。可以在右键菜单中取消「显示未固定的运行中应用」。
+- **切换窗口**　点击正在运行的固定应用优先切回已有窗口。需要重新启动程序时，可在右键菜单选择「再次启动」。部分单实例应用会直接激活已有窗口。
 - **添加应用**　拖入一个本机 `.lnk` 快捷方式或 `.exe` 文件，或右键打开「选择固定的软件 → 从电脑添加应用…」。最多支持 20 个自选软件。应用和图标来自使用者自己的 Windows 电脑。
 - **排列与移除**　右键自选应用，可向左移、向右移或从程序坞移除。移除后原文件仍在。
 - **调节动效**　可单独关闭「悬停放大」或「光效与高亮」。通过「图标大小」选择小、中、大。

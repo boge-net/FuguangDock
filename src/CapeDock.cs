@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -19,11 +19,12 @@ using Forms=System.Windows.Forms;
 [assembly: AssemblyTitle("浮光坞")]
 [assembly: AssemblyProduct("浮光坞")]
 [assembly: AssemblyDescription("浮光坞 · Windows 桌面程序坞")]
-[assembly: AssemblyVersion("2.2.0.0")]
+[assembly: AssemblyVersion("2.3.0.0")]
 
 partial class Cape : Window {
     class Entry {
-        internal string name,key,path;
+        internal string name,key,path,identity;
+        internal LiveApp live;
         internal BitmapSource image;
         internal Action launch;
     }
@@ -114,10 +115,13 @@ partial class Cape : Window {
             }
         }finally{Marshal.ReleaseComObject(sc);Marshal.ReleaseComObject(ws);}
     }
-    void Fit(){
+    Rect WorkArea(){
         var b=Forms.Screen.PrimaryScreen.WorkingArea;
         double r=96.0/GetDpiForSystem();
-        area=new Rect(b.X*r,b.Y*r,b.Width*r,b.Height*r);
+        return new Rect(b.X*r,b.Y*r,b.Width*r,b.Height*r);
+    }
+    void Fit(){
+        area=WorkArea();
         W=Math.Min(area.Width,Math.Ceiling(116+iconSize*dock.Count*1.195));
         Width=W;Height=158;Left=area.X+(area.Width-W)/2;Top=area.Bottom-Height;
         BuildDock();
@@ -136,10 +140,11 @@ partial class Cape : Window {
     void Options(){
         NewMenu();
         Entry current=hit;
+        if(current!=null&&current.live!=null)LiveActions(current);
         if(current!=null&&current.key=="program"){
             string path=current.path;
             int idx=pinned.IndexOf(path);
-            Option("打开 "+current.name,()=>Open(current));
+            Option((current.live==null?"打开 ":"再次启动 ")+current.name,()=>Open(current));
             if(idx>0)Option("向左移",()=>Reorder(path,-1));
             if(idx<pinned.Count-1)Option("向右移",()=>Reorder(path,1));
             Option("从程序坞移除",()=>ChangePin(path));
@@ -147,6 +152,7 @@ partial class Cape : Window {
         }
         ScenesMenu();
         Split();
+        Option("显示未固定的运行中应用",ChangeTemporary,showTemporary);
         ProgramsMenu();
         Option("所有 Windows 应用",()=>Run("explorer.exe","shell:AppsFolder"));
         Option("打开桌面文件夹",()=>Run(userDesk));
@@ -183,14 +189,14 @@ partial class Cape : Window {
             SetWindowLong(handle,-20,GetWindowLong(handle,-20)|0x08000080);
             HwndSource.FromHwnd(handle).AddHook(WindowProc);
         };
-        var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(350)};
+        var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(100)};
         timer.Tick+=(s,e)=>Tick();
-        Loaded+=delegate{Fit();ShowShelfIcons();WatchDesktop();Tick();timer.Start();StartTransparency();};
-        Closed+=delegate{timer.Stop();StopWatching();StopTransparency();RestoreIcons();};
+        Loaded+=delegate{Fit();ShowShelfIcons();Tick();timer.Start();StartTransparency();BeginRunning();};
+        Closed+=delegate{timer.Stop();EndRunning();StopTransparency();RestoreIcons();};
     }
     IntPtr WindowProc(IntPtr w,int msg,IntPtr wp,IntPtr lp,ref bool handled){
         if(msg==0x007E||msg==0x02E0||msg==0x001A&&wp.ToInt32()==47)
-            Dispatcher.BeginInvoke(new Action(Fit));
+            Dispatcher.BeginInvoke(new Action(()=>{if(area!=WorkArea()){ComposeApps();Fit();}}));
         return IntPtr.Zero;
     }
 }

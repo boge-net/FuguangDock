@@ -2,26 +2,26 @@
 
 [简体中文](README.md) | English
 
-FuguangDock is a Windows desktop dock for pinned applications. It supports drag-and-drop, five hover effects, and five built-in wallpapers.
+FuguangDock is a Windows desktop dock for pinned and running applications. It supports drag-and-drop, five hover effects, and five built-in wallpapers.
 
-![FuguangDock with the Polar effect](docs/Polar-dock.png)
+![FuguangDock with the Polar effect](docs/Running.png)
 
-Windows x64 · v2.2.0 · C# / WPF · [MIT License](LICENSE)
+Windows x64 · v2.3.0 · C# / WPF · [MIT License](LICENSE)
 
 ## Download and launch
 
-Choose a Windows x64 package for v2.2.0 below, or visit the [latest release](https://github.com/boge-net/FuguangDock/releases/latest).
+Choose a Windows x64 package for v2.3.0 below, or visit the [latest release](https://github.com/boge-net/FuguangDock/releases/latest).
 
 | Download | Use |
 | --- | --- |
-| [Setup EXE](https://github.com/boge-net/FuguangDock/releases/download/v2.2.0/FuguangDock-Setup-2.2.0-x64.exe) | Recommended for first-time users. Double-click and select “安装浮光坞”. |
-| [Portable EXE](https://github.com/boge-net/FuguangDock/releases/download/v2.2.0/FuguangDock.exe) | Place it in a permanent folder and double-click to run. |
-| [Windows Installer MSI](https://github.com/boge-net/FuguangDock/releases/download/v2.2.0/FuguangDock-2.2.0-x64.msi) | Install, then open FuguangDock from the Start menu. |
-| [SHA256SUMS.txt](https://github.com/boge-net/FuguangDock/releases/download/v2.2.0/SHA256SUMS.txt) | Verify the downloaded file hashes. |
+| [Setup EXE](https://github.com/boge-net/FuguangDock/releases/download/v2.3.0/FuguangDock-Setup-2.3.0-x64.exe) | Recommended for first-time users. Double-click and select “安装浮光坞”. |
+| [Portable EXE](https://github.com/boge-net/FuguangDock/releases/download/v2.3.0/FuguangDock.exe) | Place it in a permanent folder and double-click to run. |
+| [Windows Installer MSI](https://github.com/boge-net/FuguangDock/releases/download/v2.3.0/FuguangDock-2.3.0-x64.msi) | Install, then open FuguangDock from the Start menu. |
+| [SHA256SUMS.txt](https://github.com/boge-net/FuguangDock/releases/download/v2.3.0/SHA256SUMS.txt) | Verify the downloaded file hashes. |
 
 The target environment is 64-bit Windows 10 22H2 or Windows 11, with .NET Framework 4.8 and Windows Explorer. This release was tested on Windows 11 x64. The installer uses `%LOCALAPPDATA%\Programs\FuguangDock`.
 
-The v2.2.0 installer and application menus are in Chinese. The packages are not code-signed; verify their source and compare the SHA-256 hash with the published checksum before running.
+The v2.3.0 installer and application menus are in Chinese. The packages are not code-signed; verify their source and compare the SHA-256 hash with the published checksum before running.
 
 ## Wallpapers and effects
 
@@ -30,6 +30,10 @@ Press Win+D, right-click the dock at the bottom of the primary screen, and open 
 Preview the five dock effects: [Polar](docs/Polar-dock.png), [Dusk](docs/Dusk-dock.png), [Cloud Sea](docs/CloudSea-dock.png), [Jade](docs/Jade-dock.png), and [Orbit](docs/Orbit-dock.png). The corresponding wallpapers are included in the `assets` directory.
 
 ## Everyday use
+
+A light below each running app shows its state. The foreground app has the longest, brightest light. Background and minimized apps have shorter lights. The colors follow the selected theme.
+
+Unpinned apps appear between two dividers. Multiple windows of the same app share a single icon. Click to return to a window or right-click to choose one. The icon stays when minimized and disappears after the last window closes. Turn off “显示未固定的运行中应用” to hide this section. Version 2.3.0 also reduces flicker when switching windows.
 
 Add a local `.lnk` shortcut or `.exe` by dragging it onto the dock, or use “选择固定的软件 → 从电脑添加应用…”. Up to 20 custom applications are supported. Right-click a custom item to move it left or right or remove it from the dock; the original file is not deleted.
 

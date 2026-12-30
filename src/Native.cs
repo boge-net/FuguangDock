@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Collections.Generic;
 using System.Windows;
@@ -105,6 +105,7 @@ partial class Cape {
         Add("下载","downloads",null,Art.Shell("shell:Downloads")??Art.IconFile(resource,-184),()=>Run("explorer.exe","shell:Downloads"));
         Add("回收站","trash",null,Art.Shell("shell:RecycleBinFolder")??Art.IconFile(resource,-55),()=>Run("explorer.exe","shell:RecycleBinFolder"));
         lastGroup=dock.Count-start;
+        PrepareRunning();
     }
     void Keep(){
         if(!test)try{

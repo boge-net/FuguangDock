@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Text;
 using System.Reflection;
@@ -150,7 +150,7 @@ partial class Cape {
         }else{
             plate.BorderThickness=new Thickness(0);
             for(int i=0;i<dock.Count;i++){
-                double cx=x+10.5+slot*(i+.5)+(i>=dock.Count-lastGroup?19:0);
+                double cx=x+10.5+slot*(i+.5)+ExtraAt(i);
                 var pod=Put(dockRoot,Box(size*1.105,size*1.105,size*.44,"AD2E274F","90CE97FF"),cx-size*.5525,y+h/2-size*.5525);
                 pod.Background=Tint(70,"DA51396D","EC191433","E7281E4B");
                 pod.BorderBrush=Tint(65,"EACF9DFF","728F92F8","DFF392C8");

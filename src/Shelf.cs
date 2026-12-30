@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Path=System.IO.Path;
+using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
@@ -39,20 +40,25 @@ partial class Cape {
         RenderOptions.SetBitmapScalingMode(i,BitmapScalingMode.HighQuality);return i;
     }
     void BuildDock(){
+        lamps.Clear(); hit=null;
         root.Children.Clear(); dockRoot=new Canvas{Width=W,Height=158};
         Put(root,dockRoot);
-        double size=Math.Min(iconSize,(W-116)/(dock.Count*1.195)),slot=size*1.195,extra=19,wide=slot*dock.Count+extra+21;
+        double size=Math.Min(iconSize,(W-116)/(dock.Count*1.195)),slot=size*1.195,extra=tempCount>0?38:19,wide=slot*dock.Count+extra+21;
         double start=(W-wide)/2,barHeight=size+24,y=dockRoot.Height-barHeight-12;
         StylishBar(start,y,wide,barHeight,size,slot);
-        var divider=Put(dockRoot,Box(1.35,barHeight-24,1),start+10.5+slot*(dock.Count-lastGroup)+extra/2,y+12);
+        var divider=Put(dockRoot,Box(1.35,barHeight-24,1),start+10.5+slot*(dock.Count-lastGroup)+extra-9.5,y+12);
         divider.Background=Tint(90,"0064A5F6","968BDFFF","BDCEE8FF","88C7A6FF","008E9FE3");
+        if(tempCount>0){
+            var split=Put(dockRoot,Box(1.35,barHeight-24,1),start+10.5+slot*(dock.Count-lastGroup-tempCount)+9.5,y+12);
+            split.Background=divider.Background;
+        }
         var fly=Box(90,30,10,"F415223F","7AC7E6FF");fly.IsHitTestVisible=false;fly.Effect=Shadow(9,2,.48);fly.Visibility=Visibility.Hidden;
         var labels=Txt("",13.4,"FFFFFF",true);labels.HorizontalAlignment=HorizontalAlignment.Center;fly.Child=labels;
         List<ScaleTransform> zooms=new List<ScaleTransform>();List<TranslateTransform> shifts=new List<TranslateTransform>();
         List<Border> hits=new List<Border>();
         var tilts=new List<RotateTransform>();
         Action<int> hover=index=>{
-            Illuminate(index<0?-1:start+10.5+slot*(index+.5)+(index>=dock.Count-lastGroup?extra:0));
+            Illuminate(index<0?-1:start+10.5+slot*(index+.5)+ExtraAt(index));
             for(int k=0;k<zooms.Count;k++){
                 int gap=Math.Abs(k-index);
                 Motion(zooms[k],shifts[k],tilts[k],size,index,k-index);
@@ -60,8 +66,9 @@ partial class Cape {
             }
         };
         for(int i=0;i<dock.Count;i++){
-            int index=i;var item=dock[i];double left=start+10.5+slot*i+(i>=dock.Count-lastGroup?extra:0);
+            int index=i;var item=dock[i];double left=start+10.5+slot*i+ExtraAt(i);
             var tile=Put(dockRoot,Box(slot,barHeight,0),left,y);hits.Add(tile);
+            AddLamp(item,left+slot/2,y+barHeight-(style==4?8.5:6.5),size);
             var art=Pic(item.image,size*.91,size*.91);art.Margin=new Thickness(0,0,0,1);art.Effect=Shadow(6,2,.55);
             art.IsHitTestVisible=false;
             tile.MouseRightButtonUp+=(s,e)=>{hit=item;};
@@ -70,7 +77,8 @@ partial class Cape {
             var group=new TransformGroup();group.Children.Add(sc);group.Children.Add(rot);group.Children.Add(tr);art.RenderTransform=group;art.RenderTransformOrigin=new Point(.5,1);tile.Child=art;
             tile.Cursor=Cursors.Hand;System.Windows.Automation.AutomationProperties.SetName(tile,item.name);
             tile.MouseEnter+=delegate{
-                hit=item;hover(index);labels.Text=item.name;fly.Width=Math.Max(62,Math.Min(190,24+item.name.Length*12.8));
+                hit=item;hover(index);labels.Text=item.name+(item.live!=null&&item.live.windows.Count>1?"  ·  "+item.live.windows.Count+" 个窗口":"");
+                fly.Width=Math.Max(62,Math.Min(260,24+labels.Text.Length*12));
                 Canvas.SetLeft(fly,Math.Min(W-fly.Width-6,Math.Max(6,left+slot/2-fly.Width/2)));
                 Canvas.SetTop(fly,Math.Max(2,y-(magnify?size*.45:0)-30));fly.Visibility=Visibility.Visible;
             };
@@ -78,7 +86,7 @@ partial class Cape {
             tile.MouseLeftButtonDown+=(s,e)=>{e.Handled=true;if(e.ClickCount==1){
                 double from=tr.Y;
                 tr.BeginAnimation(TranslateTransform.YProperty,new DoubleAnimation(from,from-7,TimeSpan.FromMilliseconds(105)){AutoReverse=true});
-                Open(item);
+                if(item.live!=null)ActivateLive(item.live);else Open(item);
             }};
         }
         Put(dockRoot,fly);Panel.SetZIndex(fly,5);

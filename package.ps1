@@ -16,8 +16,8 @@ Get-Content -LiteralPath "$checks\dock-test.txt" -Encoding UTF8
 & "$PSScriptRoot\packaging\MakeMsi.ps1" -OutputDirectory $out
 & "$PSScriptRoot\packaging\Setup.cmd" $out
 if ($LASTEXITCODE -ne 0) { throw 'Setup compilation failed' }
-Invoke-VisualCheck 'FuguangDock-Setup-2.2.0-x64.exe' '/preview'
-$files=@('FuguangDock-Setup-2.2.0-x64.exe','FuguangDock-2.2.0-x64.msi','FuguangDock.exe')
+Invoke-VisualCheck 'FuguangDock-Setup-2.3.0-x64.exe' '/preview'
+$files=@('FuguangDock-Setup-2.3.0-x64.exe','FuguangDock-2.3.0-x64.msi','FuguangDock.exe')
 $lines=foreach ($file in $files) {
     $hash=(Get-FileHash -LiteralPath (Join-Path $out $file) -Algorithm SHA256).Hash.ToLowerInvariant()
     $hash+'  '+$file
