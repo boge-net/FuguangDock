@@ -1,5 +1,7 @@
 <div align="center">
 
+  [简体中文](README.md) | [English](README.en.md)
+  
 # 浮光坞 · FuguangDock
 
 Windows 桌面程序坞，支持拖放固定应用、五种悬停动效和五张内置壁纸。
@@ -12,13 +14,14 @@ Windows 桌面程序坞，支持拖放固定应用、五种悬停动效和五张
 
 ## 下载和启动
 
-打开本仓库的 **Releases**，选择最新版本，在 **Assets** 中下载以下任意一种文件。
+下载适用于 Windows x64 的 v2.2.0。也可访问 [最新发布](https://github.com/boge-net/FuguangDock/releases/latest) 或 [v2.2.0 发布页](https://github.com/boge-net/FuguangDock/releases/tag/v2.2.0)。
 
-| 文件 | 用法 |
+| 下载 | 用途 |
 | --- | --- |
-| **FuguangDock-Setup-2.2.0-x64.exe** | 推荐给首次使用者。双击打开中文安装向导，选择「安装浮光坞」。 |
-| FuguangDock.exe | 免安装版。放在固定目录中，双击运行。 |
-| FuguangDock-2.2.0-x64.msi | Windows Installer 安装包。安装完成后，从开始菜单打开 FuguangDock。 |
+| [安装向导（Setup EXE）](https://github.com/boge-net/FuguangDock/releases/download/v2.2.0/FuguangDock-Setup-2.2.0-x64.exe) | 推荐首次使用；双击并选择「安装浮光坞」。 |
+| [免安装程序（EXE）](https://github.com/boge-net/FuguangDock/releases/download/v2.2.0/FuguangDock.exe) | 放在固定目录中，双击运行。 |
+| [Windows Installer（MSI）](https://github.com/boge-net/FuguangDock/releases/download/v2.2.0/FuguangDock-2.2.0-x64.msi) | 安装后从开始菜单打开 FuguangDock。 |
+| [SHA-256 校验文件](https://github.com/boge-net/FuguangDock/releases/download/v2.2.0/SHA256SUMS.txt) | 用于核对下载文件的哈希值。 |
 
 目标环境为 Windows 10 22H2 或 Windows 11 的 64 位系统，需要 .NET Framework 4.8 和 Windows 资源管理器。当前版本在 Windows 11 x64 上测试。安装目录为 `%LOCALAPPDATA%\Programs\FuguangDock`。
 
