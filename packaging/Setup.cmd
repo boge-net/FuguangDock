@@ -9,7 +9,7 @@ set "fx=%SystemRoot%\Microsoft.NET\Framework64\v4.0.30319"
   /r:"%fx%\WPF\PresentationCore.dll" /r:"%fx%\WPF\PresentationFramework.dll" /r:"%fx%\WPF\WindowsBase.dll" ^
   /win32manifest:src\FuguangDock.manifest /win32icon:assets\FuguangDock.ico ^
   /resource:assets\Polar.png,Polar.png /resource:packaging\Setup.xaml,Setup.xaml ^
-  /resource:"%out%\FuguangDock-2.5.0-x64.msi",FuguangDock.msi packaging\Setup.cs packaging\FolderPicker.cs src\InstallPaths.cs
+  /resource:"%out%\FuguangDock-2.5.0-x64.msi",FuguangDock.msi packaging\Setup.cs packaging\FolderPicker.cs src\InstallPaths.cs src\DockShortcut.cs
 if errorlevel 1 exit /b 3
 popd
 exit /b 0

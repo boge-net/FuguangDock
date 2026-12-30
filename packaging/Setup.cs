@@ -2,7 +2,6 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Reflection;
-using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Markup;
@@ -24,18 +23,9 @@ static class Setup {
     // Never claim an unrelated shortcut or opt the user into starting at login.
     static bool MatchLink(string linkPath,string previous,string replacement){
         if(!File.Exists(linkPath)||previous==null)return false;
-        dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
-        try{
-            dynamic link=shell.CreateShortcut(linkPath);
-            try{
-                if(!InstallPaths.Same((string)link.TargetPath,InstallPaths.App(previous)))return false;
-                if(replacement!=null){
-                    string exe=InstallPaths.App(replacement);
-                    link.TargetPath=exe;link.WorkingDirectory=replacement;link.IconLocation=exe+",0";link.Save();
-                }
-                return true;
-            }finally{Marshal.ReleaseComObject(link);}
-        }finally{Marshal.ReleaseComObject(shell);}
+        string expected=InstallPaths.App(previous);
+        if(replacement==null)return InstallPaths.Same(DockShortcut.Target(linkPath),expected);
+        return DockShortcut.Save(linkPath,expected,InstallPaths.App(replacement));
     }
     static void Validate(string path,string previous){
         if(!InstallPaths.Same(InstallPaths.RegisteredDirectory(),previous)||InstallPaths.MsiQueryProductState(Product)==5)

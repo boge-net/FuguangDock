@@ -7,7 +7,7 @@ $expected=(Get-FileHash -LiteralPath (Join-Path $OutputDirectory 'FuguangDock.ex
 $product='{67163BAD-059C-4ABB-9E97-88EFBF2365DA}'
 $upgrade='{E4EDEB59-C50D-4F55-9BED-790DB1772330}'
 $default=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\FuguangDock'
-$custom=Join-Path (Resolve-Path -LiteralPath $OutputDirectory).Path ('App Folder '+[char]0x6d6e+[char]0x5149+[char]0x575e+' '+[guid]::NewGuid().ToString('N').Substring(0,8))
+$custom=Join-Path (Resolve-Path -LiteralPath $OutputDirectory).Path ('App Folder '+[char]0x6d6e+[char]0x5149+[char]0x575e+' '+[char]0x0915+' '+[guid]::NewGuid().ToString('N').Substring(0,8))
 $shortcut=Join-Path ([Environment]::GetFolderPath('Programs')) 'FuguangDock.lnk'
 $marker='HKCU:\Software\FuguangDock'
 $wi=New-Object -ComObject WindowsInstaller.Installer
@@ -25,7 +25,9 @@ function Invoke-TestInstaller([string]$Arguments, [string]$Phase) {
 $flags=[Reflection.BindingFlags]'NonPublic,Static'
 $setup=[Reflection.Assembly]::LoadFile((Resolve-Path -LiteralPath "$OutputDirectory\FuguangDock-Setup-2.5.0-x64.exe").Path).GetType('Setup')
 $paths=[Reflection.Assembly]::LoadFile((Resolve-Path -LiteralPath "$OutputDirectory\Apply.exe").Path).GetType('InstallPaths')
-$ws=New-Object -ComObject WScript.Shell
+$links=$setup.Assembly.GetType('DockShortcut')
+$readLink=$links.GetMethod('Target',$flags)
+$saveLink=$links.GetMethod('Save',$flags)
 $normalize=$paths.GetMethod('Normalize',$flags)
 if($normalize.Invoke($null,[object[]]@([string]($custom+'\'))) -ne $custom){throw 'Path normalization failed'}
 foreach ($invalid in 'C:\','.\Portable','\\server\share','C:\App\..\Dock','C:\NUL','C:\App" MODE=other','C:\App.'){
@@ -61,7 +63,22 @@ foreach($target in $default,$custom){
         if ($wi.ProductState($product) -ne 5) { throw 'Windows Installer did not register the product.' }
         if ((Get-FileHash -LiteralPath $app).Hash -ne $expected) { throw 'Installed file mismatch.' }
         if (!(Test-Path -LiteralPath $shortcut)) { throw 'No Start Menu shortcut.' }
-        if ($ws.CreateShortcut($shortcut).TargetPath -ne $app) { throw 'Start Menu shortcut target mismatch.' }
+        $actual=$readLink.Invoke($null,[object[]]@([string]$shortcut))
+        if ($actual -ne $app) { throw "Start Menu shortcut target mismatch. Expected [$app], found [$actual]." }
+        if (!$setup.GetMethod('MatchLink',$flags).Invoke($null,[object[]]@([string]$shortcut,[string]$target,$null))) { throw 'Setup did not recognize its own shortcut.' }
+        if($phase -eq 'custom'){
+            # Test a login link outside Startup, including a path not representable in CP936 or CP1252.
+            $mock=$logBase+'-'+[char]0x6d6e+[char]0x0915+'.lnk'
+            if(Test-Path -LiteralPath $mock){throw 'Test link already exists.'}
+            try{
+                if(!$saveLink.Invoke($null,[object[]]@([string]$mock,$null,[string]$portable))){throw 'Test link not created.'}
+                if($saveLink.Invoke($null,[object[]]@([string]$mock,[string]$app,[string]$portable))){throw 'Unrelated link modified.'}
+                if(!$saveLink.Invoke($null,[object[]]@([string]$mock,[string]$portable,[string]$app))){throw 'Test link migration failed.'}
+                if($readLink.Invoke($null,[object[]]@([string]$mock)) -ne $app){throw 'Login shortcut target mismatch.'}
+            }finally{
+                if(Test-Path -LiteralPath $mock){[IO.File]::Delete($mock)}
+            }
+        }
         if ((Get-ItemPropertyValue -LiteralPath $marker -Name InstallDir).TrimEnd('\') -ne $target) { throw 'Wrong InstallDir.' }
         if ($wi.ProductInfo($product,'InstallLocation').TrimEnd('\') -ne $target) { throw 'Wrong MSI location.' }
         if (!$paths.GetMethod('Installed',$flags).Invoke($null,[object[]]@([string]$app))) { throw 'Updater missed MSI install.' }

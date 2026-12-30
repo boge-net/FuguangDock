@@ -105,16 +105,12 @@ partial class Cape : Window {
         try{if(Icons.Hidden())Icons.Hidden(false);manageIcons=false;}catch{}
     }
     void ToggleStartup(){
-        dynamic ws=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
-        dynamic sc=ws.CreateShortcut(startupLink);
-        try{
-            if(File.Exists(startupLink)){
-                if(!string.Equals((string)sc.TargetPath,exe,StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("已有同名的其他快捷方式，未作更改。");
-                File.Delete(startupLink);
-            }else{
-                sc.TargetPath=exe;sc.Description=title;sc.WorkingDirectory=Path.GetDirectoryName(exe);sc.IconLocation=exe+",0";sc.Save();
-            }
-        }finally{Marshal.ReleaseComObject(sc);Marshal.ReleaseComObject(ws);}
+        if(File.Exists(startupLink)){
+            if(!InstallPaths.Same(DockShortcut.Target(startupLink),exe))throw new InvalidOperationException("已有同名的其他快捷方式，未作更改。");
+            File.Delete(startupLink);
+        }else if(!DockShortcut.Save(startupLink,null,exe)){
+            throw new InvalidOperationException("已有同名快捷方式，未作更改。");
+        }
     }
     Rect WorkArea(){
         var b=Forms.Screen.PrimaryScreen.WorkingArea;
