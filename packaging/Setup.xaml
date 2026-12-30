@@ -26,7 +26,7 @@
     </Style>
   </Window.Resources>
   <StackPanel Background="#F8FAFF">
-    <Grid Height="212" ClipToBounds="True">
+    <Grid Height="172" ClipToBounds="True">
       <Image x:Name="Cover" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
       <Border>
         <Border.Background>
@@ -41,18 +41,37 @@
         <TextBlock Text="Windows 桌面程序坞" Foreground="#ECF6FF" FontSize="15"/>
       </StackPanel>
       <Border HorizontalAlignment="Right" VerticalAlignment="Top" CornerRadius="12" Background="#95091D39" Margin="14" Padding="12,4">
-        <TextBlock Text="2.4.0   /   x64" Foreground="White" FontFamily="Segoe UI" FontSize="12"/>
+        <TextBlock Text="2.5.0   /   x64" Foreground="White" FontFamily="Segoe UI" FontSize="12"/>
       </Border>
     </Grid>
     <StackPanel Margin="30,23,30,22">
       <TextBlock x:Name="Heading" FontSize="20" FontWeight="SemiBold" Text="把常用应用放在手边"/>
-      <TextBlock x:Name="Details" TextWrapping="Wrap" LineHeight="23" Margin="0,8,0,0" Foreground="#465C78" Text="内含 5 种动效和 5 张壁纸，可在程序坞上右键切换。安装后保留你现有的壁纸、桌面图标和任务栏设置。"/>
-      <Border Background="#EEF3FB" CornerRadius="8" Padding="14,10" Margin="0,16,0,14">
-        <StackPanel>
-          <TextBlock FontSize="12" Foreground="#526984" Text="仅为当前用户安装，开始菜单名称为 FuguangDock"/>
-          <TextBlock Text="%LOCALAPPDATA%\Programs\FuguangDock" Margin="0,3,0,0" FontFamily="Consolas" FontSize="13" Foreground="#203C63"/>
-        </StackPanel>
-      </Border>
+      <TextBlock x:Name="Details" TextWrapping="Wrap" LineHeight="23" Margin="0,8,0,0" Foreground="#465C78" Text="右键即可切换 5 种动效和 5 张壁纸。仅为当前用户安装。"/>
+      <StackPanel x:Name="Location" Margin="0,17,0,22">
+        <Grid Height="26">
+          <Label Target="{Binding ElementName=DirectoryBox}" Content="安装目录" FontWeight="SemiBold" Foreground="#14203C" Padding="0" VerticalAlignment="Center"/>
+          <Button x:Name="Restore" Content="恢复默认" Foreground="#2158CF" Background="Transparent" HorizontalAlignment="Right" Height="26" FontSize="13" MinWidth="0" Padding="6,0"/>
+        </Grid>
+        <Grid Margin="0,5,0,0">
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <Border Padding="12,0" CornerRadius="8" Background="White">
+            <Border.Style>
+              <Style TargetType="Border">
+                <Setter Property="BorderBrush" Value="#B9CAE3"/><Setter Property="BorderThickness" Value="1"/>
+                <Style.Triggers>
+                  <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="#2158CF"/></Trigger>
+                </Style.Triggers>
+              </Style>
+            </Border.Style>
+            <DockPanel>
+              <Path Data="M1,4 L1,14 Q1,16 3,16 L17,16 Q19,16 19,14 L19,6 Q19,4 17,4 L10,4 L8,2 L3,2 Q1,2 1,4 Z M1,7 L19,7" Stroke="#3B66B9" StrokeThickness="1.5" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="0,0,10,0"/>
+              <TextBox x:Name="DirectoryBox" AutomationProperties.Name="安装目录" VerticalContentAlignment="Center" Background="Transparent" BorderThickness="0" Padding="0" FontSize="14" Foreground="#183052" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+            </DockPanel>
+          </Border>
+          <Button x:Name="Browse" Grid.Column="1" Margin="10,0,0,0" Content="浏览…" Background="#E2EBFC" Foreground="#184EBC" FontWeight="SemiBold"/>
+        </Grid>
+        <TextBlock x:Name="Hint" Margin="0,8,0,0" Foreground="#526984" FontSize="12" Text="后续更新将沿用此目录，保留已固定的应用、排列顺序和个人设置。" TextWrapping="Wrap"/>
+      </StackPanel>
       <Grid>
         <CheckBox x:Name="Launch" IsChecked="True" VerticalAlignment="Center" VerticalContentAlignment="Center" Content="安装后启动浮光坞"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">

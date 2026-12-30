@@ -3,32 +3,18 @@ using System.IO;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
-using Microsoft.Win32;
 
 internal static class UpdateFiles {
-    internal const string UpgradeCode="{E4EDEB59-C50D-4F55-9BED-790DB1772330}";
-    internal const string ExeName="FuguangDock.exe";
+    internal const string ExeName=InstallPaths.ExeName;
     internal const long MaxBytes=64*1024*1024;
     internal static readonly string AppData=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
     internal static readonly string Updates=Path.Combine(AppData,"CapeDusk","Updates");
-    internal static readonly string InstalledPath=Path.Combine(AppData,"Programs","FuguangDock",ExeName);
     internal static Version ParseVersion(string digits){
         Version v;
         if(digits==null||!Regex.IsMatch(digits,@"\A[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,5}\z")||
             !Version.TryParse(digits,out v)||v.ToString(3)!=digits||v.Major>255||v.Minor>255||v.Build>65535)
             throw new InvalidDataException("版本号格式不受支持。");
         return new Version(v.Major,v.Minor,v.Build,0);
-    }
-    internal static bool Installed(string exe){
-        string path=Registry.GetValue(@"HKEY_CURRENT_USER\Software\FuguangDock","InstallDir",null) as string;
-        if(!string.IsNullOrWhiteSpace(path)&&string.Equals(Path.Combine(path,ExeName),exe,StringComparison.OrdinalIgnoreCase)){
-            if(!string.Equals(InstalledPath,exe,StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("请通过发布页的安装包更新自定义安装目录。");
-            return true;
-        }
-        if(string.Equals(InstalledPath,exe,StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("没有找到安装记录，请先使用安装向导修复。");
-        return false;
     }
     internal static string Name(bool installed,Version v){
         return installed?"FuguangDock-"+v.ToString(3)+"-x64.msi":ExeName;

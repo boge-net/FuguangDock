@@ -8,7 +8,7 @@ if not defined out set "out=%~dp0dist"
 if not exist "%out%" mkdir "%out%"
 "%fx%\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /out:"%out%\Apply.exe" ^
   /r:System.Windows.Forms.dll /r:Microsoft.CSharp.dll /win32manifest:src\FuguangDock.manifest ^
-  /win32icon:assets\FuguangDock.ico packaging\Apply.cs src\UpdateFiles.cs
+  /win32icon:assets\FuguangDock.ico packaging\Apply.cs src\UpdateFiles.cs src\InstallPaths.cs
 if errorlevel 1 exit /b 3
 "%fx%\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /out:"%out%\FuguangDock.exe" ^
   /r:System.Net.Http.dll /r:System.Runtime.Serialization.dll ^

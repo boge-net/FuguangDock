@@ -138,7 +138,7 @@ partial class Cape {
             try{
                 var result=await GitHubUpdate.Check(stop.Token);
                 if(closed)return;
-                if(result.Newer)result.SelectFiles(UpdateFiles.Installed(dock.exe));
+                if(result.Newer)result.SelectFiles(InstallPaths.Installed(dock.exe));
                 ShowRelease(result);
             }catch(Exception e){Failed(e);}
         }

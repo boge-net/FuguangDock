@@ -7,7 +7,7 @@ using System.Threading;
 using System.Windows.Forms;
 
 [assembly: AssemblyTitle("浮光坞更新助手")]
-[assembly: AssemblyVersion("2.4.0.0")]
+[assembly: AssemblyVersion("2.5.0.0")]
 
 internal static class Apply {
     static string stage, target, payload, backup, candidate, originalHash, appHash, packageHash, nonce;
@@ -31,7 +31,7 @@ internal static class Apply {
         try{
             dynamic db=installer.OpenDatabase(payload,0);
             try{
-                if(MsiValue(db,"ProductName")!="FuguangDock"||MsiValue(db,"UpgradeCode")!=UpdateFiles.UpgradeCode||
+                if(MsiValue(db,"ProductName")!="FuguangDock"||MsiValue(db,"UpgradeCode")!=InstallPaths.UpgradeCode||
                     MsiValue(db,"ProductVersion")!=version.ToString(3))throw new InvalidDataException("安装包型号或版本不符。");
             }finally{Marshal.ReleaseComObject(db);}
         }finally{Marshal.ReleaseComObject(installer);}
@@ -46,7 +46,7 @@ internal static class Apply {
         packageHash=Read();appHash=Read();
         if(version<=current||!UpdateFiles.ValidHash(appHash)||!UpdateFiles.ValidHash(packageHash))
             throw new InvalidDataException("更新版本无效。");
-        installed=UpdateFiles.Installed(target);
+        installed=InstallPaths.Installed(target);
         payload=Path.Combine(stage,UpdateFiles.Name(installed,version));
         if((File.GetAttributes(payload)&FileAttributes.ReparsePoint)!=0||
             (File.GetAttributes(target)&(FileAttributes.ReparsePoint|FileAttributes.ReadOnly))!=0)
@@ -64,11 +64,11 @@ internal static class Apply {
     }
     static void Install(){
         Check(target,originalHash);
+        if(InstallPaths.Installed(target)!=installed)throw new IOException("安装记录已发生变化，请重新检查更新。");
         if(installed){
             using(var locked=File.OpenRead(payload)){
                 UpdateFiles.Verify(locked,packageHash);
-                var start=new ProcessStartInfo(Path.Combine(Environment.SystemDirectory,"msiexec.exe"),
-                    "/i \""+payload+"\" /qn /norestart"){UseShellExecute=false,CreateNoWindow=true};
+                var start=InstallPaths.Installer(payload,Path.GetDirectoryName(target));
                 using(var p=Process.Start(start)){
                     p.WaitForExit();
                     if(p.ExitCode==3010)throw new IOException("Windows 需要重启才能完成更新。");
@@ -82,6 +82,7 @@ internal static class Apply {
                 catch(IOException){if(i>=9)throw;Thread.Sleep(250);}
             }
         }
+        if(installed&&!InstallPaths.Installed(target))throw new IOException("更新后的安装目录与原目录不符。");
         Check(target,appHash);
         UpdateFiles.VerifyApp(target,version);
     }

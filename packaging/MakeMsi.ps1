@@ -1,4 +1,4 @@
-# Windows PowerShell 5.1, 64-bit. Builds a per-user MSI without custom actions.
+# Windows PowerShell 5.1, 64-bit. Builds a per-user MSI with declarative property actions only.
 [CmdletBinding()]
 param([string]$OutputDirectory = (Join-Path $PSScriptRoot '..\dist'))
 $ErrorActionPreference = 'Stop'
@@ -6,8 +6,8 @@ $out = (Resolve-Path -LiteralPath $OutputDirectory).Path
 $exe = Get-Item -LiteralPath (Join-Path $out 'FuguangDock.exe')
 $version = [version]$exe.VersionInfo.FileVersion
 $v = $version.ToString(3)
-if ($v -ne '2.4.0') { throw 'Update ProductCode and the version check for a new release.' }
-$product = '{771CC352-596F-43A1-9ABC-E045AA3780EF}'
+if ($v -ne '2.5.0') { throw 'Update ProductCode and the version check for a new release.' }
+$product = '{67163BAD-059C-4ABB-9E97-88EFBF2365DA}'
 $upgrade = '{E4EDEB59-C50D-4F55-9BED-790DB1772330}'
 $msiName = "FuguangDock-$v-x64.msi"
 $stage = [IO.Directory]::CreateDirectory((Join-Path $out ('msi-' + [guid]::NewGuid().ToString('N')))).FullName
@@ -40,7 +40,7 @@ New-MsiTable Property '~Property~ CHAR(72) NOT NULL, ~Value~ CHAR(0) NOT NULL LO
 $props = [ordered]@{
     ProductName='FuguangDock'; Manufacturer='FuguangDock contributors'; ProductVersion=$v
     ProductCode=$product; ProductLanguage='1033'; UpgradeCode=$upgrade
-    ARPNOMODIFY='1'; ARPPRODUCTICON='Dock.ico'; SecureCustomProperties='PREVIOUSVERSIONS;NEWERVERSION'
+    ARPNOMODIFY='1'; ARPPRODUCTICON='Dock.ico'; SecureCustomProperties='PREVIOUSVERSIONS;NEWERVERSION;INSTALLDIR'
 }
 foreach($item in $props.GetEnumerator()) {
     Add-MsiRow Property 'Property,Value' "'$($item.Key)','$($item.Value)'"
@@ -73,9 +73,21 @@ Add-MsiRow Upgrade 'UpgradeCode,VersionMin,Attributes,ActionProperty' "'$upgrade
 New-MsiTable LaunchCondition '~Condition~ CHAR(255) NOT NULL, ~Description~ CHAR(255) NOT NULL LOCALIZABLE' '~Condition~'
 Add-MsiRow LaunchCondition 'Condition,Description' "'Installed OR NOT NEWERVERSION','A newer version of FuguangDock is installed.'"
 
+# Read before RemoveExistingProducts. An explicit INSTALLDIR takes precedence
+# on upgrades. During repair/uninstall the installed location is authoritative.
+# AppSearch queries Signature even for a raw registry value. No file signature is needed.
+New-MsiTable Signature '~Signature~ CHAR(72) NOT NULL, ~FileName~ CHAR(255) NOT NULL LOCALIZABLE, ~MinVersion~ CHAR(20), ~MaxVersion~ CHAR(20), ~MinSize~ LONG, ~MaxSize~ LONG, ~MinDate~ LONG, ~MaxDate~ LONG, ~Languages~ CHAR(255)' '~Signature~'
+New-MsiTable AppSearch '~Property~ CHAR(72) NOT NULL, ~Signature_~ CHAR(72) NOT NULL' '~Property~,~Signature_~'
+New-MsiTable RegLocator '~Signature_~ CHAR(72) NOT NULL, ~Root~ SHORT NOT NULL, ~Key~ CHAR(255) NOT NULL, ~Name~ CHAR(255), ~Type~ SHORT' '~Signature_~'
+Add-MsiRow RegLocator 'Signature_,Root,Key,Name,Type' "'DockPath',1,'Software\FuguangDock','InstallDir',18"
+Add-MsiRow AppSearch 'Property,Signature_' "'PREVIOUSDIRECTORY','DockPath'"
+New-MsiTable CustomAction '~Action~ CHAR(72) NOT NULL, ~Type~ SHORT NOT NULL, ~Source~ CHAR(72), ~Target~ CHAR(255)' '~Action~'
+Add-MsiRow CustomAction 'Action,Type,Source,Target' "'UsePreviousLocation',51,'INSTALLDIR','[PREVIOUSDIRECTORY]'"
+Add-MsiRow CustomAction 'Action,Type,Source,Target' "'RecordLocation',51,'ARPINSTALLLOCATION','[INSTALLDIR]'"
+
 $install = [ordered]@{
-    FindRelatedProducts=25; LaunchConditions=100; CostInitialize=800; FileCost=900; CostFinalize=1000
-    InstallValidate=1400; InstallInitialize=1500; RemoveExistingProducts=1520; ProcessComponents=1600
+    FindRelatedProducts=25; AppSearch=50; LaunchConditions=100; CostInitialize=800; FileCost=900; CostFinalize=1000
+    RecordLocation=1100; InstallValidate=1400; InstallInitialize=1500; RemoveExistingProducts=1520; ProcessComponents=1600
     UnpublishFeatures=1800; RemoveShortcuts=3200; RemoveRegistryValues=3300; RemoveFiles=3500
     RemoveFolders=3600; CreateFolders=3700; InstallFiles=4000; CreateShortcuts=4500
     WriteRegistryValues=5000; RegisterUser=6000; RegisterProduct=6100; PublishFeatures=6300
@@ -92,6 +104,7 @@ foreach ($table in 'InstallExecuteSequence','AdminExecuteSequence') {
         Add-MsiRow $table 'Action,Sequence' "'$($item.Key)',$($item.Value)"
     }
 }
+Add-MsiRow InstallExecuteSequence 'Action,Condition,Sequence' "'UsePreviousLocation','PREVIOUSDIRECTORY AND (Installed OR (PREVIOUSVERSIONS AND NOT INSTALLDIR))',90"
 New-MsiTable Icon '~Name~ CHAR(72) NOT NULL, ~Data~ OBJECT NOT NULL' '~Name~'
 function Add-MsiStream([string]$Table,[string]$Name,[string]$File) {
     $row = $installer.CreateRecord(2)

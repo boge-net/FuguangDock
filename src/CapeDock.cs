@@ -19,7 +19,7 @@ using Forms=System.Windows.Forms;
 [assembly: AssemblyTitle("浮光坞")]
 [assembly: AssemblyProduct("浮光坞")]
 [assembly: AssemblyDescription("浮光坞 · Windows 桌面程序坞")]
-[assembly: AssemblyVersion("2.4.0.0")]
+[assembly: AssemblyVersion("2.5.0.0")]
 
 partial class Cape : Window {
     class Entry {
