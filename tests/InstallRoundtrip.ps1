@@ -2,12 +2,14 @@
 [CmdletBinding()]
 param([string]$OutputDirectory=(Join-Path $PSScriptRoot '..\dist'), [string]$LogDirectory=$env:TEMP)
 $ErrorActionPreference='Stop'
+# The default contains tests\..\dist. Shell links store the resolved target.
+$OutputDirectory=(Resolve-Path -LiteralPath $OutputDirectory).Path
 $msi=(Resolve-Path -LiteralPath (Join-Path $OutputDirectory 'FuguangDock-2.5.0-x64.msi')).Path
 $expected=(Get-FileHash -LiteralPath (Join-Path $OutputDirectory 'FuguangDock.exe')).Hash
 $product='{67163BAD-059C-4ABB-9E97-88EFBF2365DA}'
 $upgrade='{E4EDEB59-C50D-4F55-9BED-790DB1772330}'
 $default=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs\FuguangDock'
-$custom=Join-Path (Resolve-Path -LiteralPath $OutputDirectory).Path ('App Folder '+[char]0x6d6e+[char]0x5149+[char]0x575e+' '+[char]0x0915+' '+[guid]::NewGuid().ToString('N').Substring(0,8))
+$custom=Join-Path $OutputDirectory ('App Folder '+[char]0x6d6e+[char]0x5149+[char]0x575e+' '+[char]0x0915+' '+[guid]::NewGuid().ToString('N').Substring(0,8))
 $shortcut=Join-Path ([Environment]::GetFolderPath('Programs')) 'FuguangDock.lnk'
 $marker='HKCU:\Software\FuguangDock'
 $wi=New-Object -ComObject WindowsInstaller.Installer
